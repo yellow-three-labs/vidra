@@ -1,5 +1,8 @@
 import { useState } from 'react';
+import { useQuery } from '@tanstack/react-query';
+import { homeDir } from '@tauri-apps/api/path';
 import { Globe } from 'lucide-react';
+import { appApi } from '../../lib/appApi';
 import { useSaveSettings, useSettings } from './queries';
 import { Section, SelectField, ToggleRow } from './SettingsParts';
 import { useT } from '../../i18n';
@@ -28,6 +31,19 @@ export default function NetworkSettings() {
   const [draft, setDraft] = useState<string | null>(null);
   const proxy = draft ?? settings.proxy ?? '';
   const proxyValid = isValidProxy(proxy.trim());
+
+  const netrcPath = settings.netrcPath?.trim() ?? '';
+  const netrcFound = useQuery({
+    queryKey: ['netrcExists', netrcPath],
+    enabled: settings.useNetrc ?? false,
+    staleTime: 0, // sekmeye her donuste yeniden bakilir; dosya sonradan olusturulmus olabilir
+    queryFn: async () => {
+      const home = await homeDir();
+      const path = netrcPath ? netrcPath.replace(/^~(?=$|[\\/])/, home) : home;
+      // yt-dlp --netrc-location: dosyanin kendisi ya da icinde .netrc olan klasor (bos ise ev klasoru).
+      return (await appApi.filesExist([path, `${path}/.netrc`])).some(Boolean);
+    },
+  }).data;
 
   const saveProxy = () => {
     const value = proxy.trim();
@@ -87,6 +103,7 @@ export default function NetworkSettings() {
             aria-label={m.netrcPath}
             className="input w-full font-mono"
           />
+          {netrcFound === false && <p role="alert" className="label whitespace-normal text-warning">{m.netrcMissing}</p>}
         </fieldset>
       )}
       <div className="grid sm:grid-cols-3 gap-4">

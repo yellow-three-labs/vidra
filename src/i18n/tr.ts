@@ -529,6 +529,7 @@ const tr = {
     netrc: '.netrc ile giriş yap',
     netrcHint: 'Kullanıcı adı ve şifre isteyen siteler için yt-dlp, .netrc dosyasındaki bilgileri kullanır (örn. "machine vimeo login ad password şifre"). Şifreler uygulamada saklanmaz.',
     netrcPath: '.netrc dosyası',
+    netrcMissing: '.netrc dosyası bulunamadı. Giriş bilgileri kullanılmaz; indirmeler girişsiz devam eder.',
     markWatched: 'İzlendi olarak işaretle',
     markWatchedHint: 'İndirilen video hesabınızda izlendi olarak görünür (YouTube geçmişi). Tarayıcı çerezleri seçili olmalı.',
     ageLimit: 'Yaş sınırı',

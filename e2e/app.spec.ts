@@ -282,6 +282,21 @@ test('cerez, proxy ve kapak ayarlari yt-dlp argumanlarina yansir', async ({ page
   expect(spawned[1]).toContain('[%(height)sp].%(ext)s');
 });
 
+test('.netrc dosyasi yoksa uyari gosterilir, dosya bulununca kalkar', async ({ page }) => {
+  // Sahte files_exist: yolunda "silinmis" gecen dosya yok sayilir.
+  await mockTauri(page, { settings: { ...accepted, useNetrc: true, netrcPath: '/home/u/silinmis' } });
+  await page.goto('/settings');
+  await page.getByRole('tab', { name: 'Ağ ve hesap' }).click();
+  await expect(page.getByRole('alert').filter({ hasText: '.netrc dosyası bulunamadı' })).toBeVisible();
+  expect(await calls(page, 'files_exist')).toContainEqual({ paths: ['/home/u/silinmis', '/home/u/silinmis/.netrc'] });
+
+  const path = page.getByRole('textbox', { name: '.netrc dosyası' });
+  await path.fill('~/.netrc');
+  await path.blur();
+  await expect(page.getByText('.netrc dosyası bulunamadı')).toBeHidden();
+  expect(await calls(page, 'files_exist')).toContainEqual({ paths: ['/home/u/.netrc', '/home/u/.netrc/.netrc'] });
+});
+
 test('dosyadan linkler eklenir; izlendi isareti ve indirme sonrasi komut yt-dlp argumanlarina yansir', async ({ page }) => {
   await mockTauri(page, { settings: { ...accepted, cookiesFromBrowser: 'firefox' } });
   await page.goto('/settings');

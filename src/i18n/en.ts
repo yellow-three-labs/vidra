@@ -527,6 +527,7 @@ const en: Messages = {
     netrc: 'Log in with .netrc',
     netrcHint: 'For sites that need a user name and password, yt-dlp uses the entries in a .netrc file (e.g. "machine vimeo login name password secret"). Passwords are not stored in the app.',
     netrcPath: '.netrc file',
+    netrcMissing: 'No .netrc file found. No login details will be used; downloads continue without signing in.',
     markWatched: 'Mark as watched',
     markWatchedHint: 'Downloaded videos show as watched on your account (YouTube history). Needs browser cookies to be selected.',
     ageLimit: 'Age limit',
