@@ -278,6 +278,9 @@ fn hash_from_list(list: &str, file_name: &str) -> Option<String> {
 
 fn client(proxy: Option<&str>) -> Result<reqwest::Client, String> {
     if rustls::crypto::CryptoProvider::get_default().is_none() {
+        // shortcut: ring 0.23.48'den beri post-quantum olmadigi icin deprecated ama calisiyor;
+        // updater ile ayni kurulum. aws-lc-rs'e gecis (CMake gerektirir) ayri bir karar.
+        #[allow(deprecated)]
         let _ = rustls::crypto::ring::default_provider().install_default();
     }
     let mut builder = reqwest::Client::builder().user_agent(concat!("Vidra/", env!("CARGO_PKG_VERSION")));
