@@ -178,6 +178,7 @@ function install(options: MockOptions) {
     },
     'plugin:process|restart': () => null,
     'plugin:log|log': () => null,
+    'plugin:path|resolve_directory': () => '/home/u',
     'plugin:deep-link|get_current': () => options.deepLink ? [options.deepLink] : null,
     'plugin:opener|open_url': () => null,
     'plugin:resources|close': () => null,
