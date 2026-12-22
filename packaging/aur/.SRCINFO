@@ -1,6 +1,6 @@
 pkgbase = vidra-bin
 	pkgdesc = Video and audio downloader for YouTube and other yt-dlp sites (yt-dlp + FFmpeg, downloaded on first run)
-	pkgver = 0.6.1
+	pkgver = 0.6.2
 	pkgrel = 1
 	url = https://github.com/yellow-three/vidra
 	arch = x86_64
@@ -11,12 +11,12 @@ pkgbase = vidra-bin
 	optdepends = libayatana-appindicator: indirme surerken sistem tepsisi simgesi
 	provides = vidra
 	conflicts = vidra
-	noextract = Vidra_0.6.1_amd64.deb
+	noextract = Vidra_0.6.2_amd64.deb
 	options = !strip
 	options = !debug
-	source = Vidra_0.6.1_amd64.deb::https://github.com/yellow-three/vidra/releases/download/v0.6.1/Vidra_0.6.1_amd64.deb
-	source = LICENSE-0.6.1::https://raw.githubusercontent.com/yellow-three/vidra/v0.6.1/LICENSE
-	sha256sums = 51acdc36a94a13c37888bdc9de0b2f8d5457703b4bcec82cabfa2933ff1aa25c
+	source = Vidra_0.6.2_amd64.deb::https://github.com/yellow-three/vidra/releases/download/v0.6.2/Vidra_0.6.2_amd64.deb
+	source = LICENSE-0.6.2::https://raw.githubusercontent.com/yellow-three/vidra/v0.6.2/LICENSE
+	sha256sums = a311ae1033ae9f4bf8850e3f58104e342a700ba88f64b82a19ae12098eb8c181
 	sha256sums = 79a959c221b22dcf84a476cf70779a972886107540cb5c2f102b099defd957a8
 
 pkgname = vidra-bin
