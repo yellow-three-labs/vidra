@@ -31,6 +31,11 @@
     <control>keyboard</control>
   </supports>
   <releases>
+    <release version="0.6.2" date="2026-12-23">
+      <description>
+        <p>Warns when .netrc login is on but the file is missing and explains how to set it up, explains Cloudflare 403 errors correctly, and updates libraries with security fixes.</p>
+      </description>
+    </release>
     <release version="0.6.1" date="2026-11-27">
       <description>
         <p>Security fixes in bundled libraries and updated Tauri plugins.</p>
