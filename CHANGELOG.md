@@ -7,6 +7,19 @@ Biçim [Keep a Changelog](https://keepachangelog.com/tr-TR/1.1.0/); sürümler [
 ### Sonraki sürüme kalanlar
 - Eklentinin Firefox Add-ons ve Chrome Web Store'da yayımlanması.
 
+## [0.6.2] - 2026-12-23
+
+### Eklenenler
+- Ayarlar > Ağ ve hesap: ".netrc ile giriş yap" açıkken dosya bulunamazsa uyarı gösterilir; giriş bilgileri kullanılmadan indirildiği artık görünür.
+- .netrc dosyasının nasıl hazırlanacağını anlatan not: dosyanın yeri, satır biçimi, "machine" adının yt-dlp'nin site adı olduğu ve Linux/macOS'ta dosya izni.
+
+### Düzeltilenler
+- Cloudflare korumalı sitelerdeki 403 hatası "YouTube reddetti, yt-dlp'yi güncelleyin" diye gösteriliyordu; artık Cloudflare engeli olduğu söylenir ve "Tarayıcı taklidi" ayarı önerilir.
+- Güvenlik: Rust bağımlılığı `serde_json` yamalı sürüme geçti (RUSTSEC-2026-0649, -0650, -0659).
+
+### Değişenler
+- Tauri eklentileri, arayüz kütüphaneleri ve Rust bağımlılıkları güncellendi.
+
 ## [0.6.1] - 2026-11-27
 
 ### Düzeltilenler

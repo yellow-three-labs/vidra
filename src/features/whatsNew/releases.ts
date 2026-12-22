@@ -11,6 +11,44 @@ export interface ReleaseNotes {
 
 export const RELEASES: ReleaseNotes[] = [
   {
+    version: '0.6.2',
+    date: '2026-12-23',
+    notes: {
+      tr: [
+        {
+          title: 'Site girişi',
+          items: [
+            '".netrc ile giriş yap" açıkken dosya bulunamazsa Ayarlar\'da uyarı çıkar.',
+            '.netrc dosyasının nasıl hazırlanacağı Ayarlar > Ağ ve hesap\'ta anlatılıyor.',
+          ],
+        },
+        {
+          title: 'Düzeltmeler',
+          items: [
+            'Cloudflare korumalı sitelerdeki 403 hatası artık doğru açıklanıyor ve "Tarayıcı taklidi" ayarı öneriliyor.',
+            'Kütüphanelerdeki güvenlik açıkları kapatıldı, bileşenler güncellendi.',
+          ],
+        },
+      ],
+      en: [
+        {
+          title: 'Site login',
+          items: [
+            'Settings warns when "Log in with .netrc" is on but the file is missing.',
+            'Settings > Network and account explains how to set up a .netrc file.',
+          ],
+        },
+        {
+          title: 'Fixes',
+          items: [
+            '403 errors on Cloudflare-protected sites are now explained correctly, with a pointer to the "Browser impersonation" setting.',
+            'Security issues in libraries are fixed and components are updated.',
+          ],
+        },
+      ],
+    },
+  },
+  {
     version: '0.6.1',
     date: '2026-11-27',
     notes: {
