@@ -2,7 +2,7 @@
 # Release'deki .deb paketini Arch'a aktarir. Yeni surumde: pkgver'i artirin, `updpkgsums`, `makepkg --printsrcinfo > .SRCINFO`.
 
 pkgname=vidra-bin
-pkgver=0.6.1
+pkgver=0.6.2
 pkgrel=1
 pkgdesc='Video and audio downloader for YouTube and other yt-dlp sites (yt-dlp + FFmpeg, downloaded on first run)'
 arch=('x86_64')
@@ -18,7 +18,7 @@ options=('!strip' '!debug')
 source=("Vidra_${pkgver}_amd64.deb::${url}/releases/download/v${pkgver}/Vidra_${pkgver}_amd64.deb"
         "LICENSE-${pkgver}::https://raw.githubusercontent.com/yellow-three/vidra/v${pkgver}/LICENSE")
 noextract=("Vidra_${pkgver}_amd64.deb")
-sha256sums=('51acdc36a94a13c37888bdc9de0b2f8d5457703b4bcec82cabfa2933ff1aa25c'
+sha256sums=('a311ae1033ae9f4bf8850e3f58104e342a700ba88f64b82a19ae12098eb8c181'
             '79a959c221b22dcf84a476cf70779a972886107540cb5c2f102b099defd957a8')
 
 package() {
