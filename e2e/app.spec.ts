@@ -288,12 +288,14 @@ test('.netrc dosyasi yoksa uyari gosterilir, dosya bulununca kalkar', async ({ p
   await page.goto('/settings');
   await page.getByRole('tab', { name: 'Ağ ve hesap' }).click();
   await expect(page.getByRole('alert').filter({ hasText: '.netrc dosyası bulunamadı' })).toBeVisible();
+  await expect(page.getByText('Her site için bir satır yazın')).toBeVisible();
   expect(await calls(page, 'files_exist')).toContainEqual({ paths: ['/home/u/silinmis', '/home/u/silinmis/.netrc'] });
 
   const path = page.getByRole('textbox', { name: '.netrc dosyası' });
   await path.fill('~/.netrc');
   await path.blur();
   await expect(page.getByText('.netrc dosyası bulunamadı')).toBeHidden();
+  await expect(page.getByText('.netrc dosyası nasıl hazırlanır?')).toBeVisible();
   expect(await calls(page, 'files_exist')).toContainEqual({ paths: ['/home/u/.netrc', '/home/u/.netrc/.netrc'] });
 });
 

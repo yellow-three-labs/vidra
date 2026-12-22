@@ -104,6 +104,12 @@ export default function NetworkSettings() {
             className="input w-full font-mono"
           />
           {netrcFound === false && <p role="alert" className="label whitespace-normal text-warning">{m.netrcMissing}</p>}
+          <details className="text-xs opacity-80" open={netrcFound === false}>
+            <summary className="cursor-pointer select-none">{m.netrcHowToTitle}</summary>
+            <ul className="list-disc ps-5 mt-1 space-y-1">
+              {m.netrcHowTo.map((line) => <li key={line}>{line}</li>)}
+            </ul>
+          </details>
         </fieldset>
       )}
       <div className="grid sm:grid-cols-3 gap-4">
