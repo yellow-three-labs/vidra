@@ -15,6 +15,11 @@ updates:
     groups:
       cargo-minor:
         update-types: [minor, patch]
+    ignore:
+      # Tauri/tokio zinciri 0.61'de; bizimkini tek basina yukseltmek yalnizca
+      # altinci bir windows-sys kopyasi ekler. Zincir gecince elle yukseltilir.
+      - dependency-name: windows-sys
+        update-types: [version-update:semver-major, version-update:semver-minor]
   - package-ecosystem: github-actions
     directory: /
     schedule:

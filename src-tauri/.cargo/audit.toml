@@ -14,4 +14,9 @@ ignore = [
   # gecmis veritabanini acar; o klasore dosya koyabilen biri zaten kullanicinin yetkisine sahiptir.
   # tauri-plugin-sql 2.x sqlx 0.8'e (libsqlite3-sys 0.30) bagli; eklenti sqlx 0.9'a gecince kalkar.
   "RUSTSEC-2026-0459",
+  # zbus 5.x: bilinmeyen baslik alanli bir D-Bus mesaji baglantiyi koparabilir (DoS). Yalnizca Linux'ta,
+  # kullanicinin oturum bus'una mesaj gonderebilen biri tetikleyebilir; o kisi zaten kullanicinin yetkisine
+  # sahiptir. Sonuc bildirim/tek-ornek ozelliklerinin dusmesidir, veri sizmaz. zbus'u tauri-plugin-notification,
+  # -opener ve -single-instance getirir; duzeltme zbus 6.9'da. Eklentiler zbus 6'ya gecince kalkar.
+  "RUSTSEC-2026-0724",
 ]
